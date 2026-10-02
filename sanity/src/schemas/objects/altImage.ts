@@ -22,7 +22,9 @@ export default defineType({
       name: 'alt',
       title: 'Alternative text',
       type: 'string',
-      description: 'Important for SEO and accessiblity.',
+      description: 'Important for SEO and accessibility.',
+      validation: (Rule) =>
+        Rule.required().warning('Describe the image for search engines and screen readers'),
     }),
   ],
   preview: {

@@ -112,7 +112,7 @@
     {/if}
 
     <a
-      href={`/development/${projects[activeProject].slug.current}`}
+      href={`/development/${projects[activeProject].slug.current}/`}
       class="group sm-t:cursor-none relative col-span-1 col-start-3 block"
       onmouseenter={() => setButtonText("View")}
       onmouseleave={hideButtonText}

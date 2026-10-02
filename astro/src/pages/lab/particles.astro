@@ -1,9 +1,17 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import ThrelteParticles from "@components/lab/threlte-particles/ThrelteParticles.svelte";
+import LabCaption from "@components/LabCaption.astro";
+import { muxThumbnailUrl } from "@utils/seo";
 
 const pageSEO = {
   title: "Particles (Threlte + Rapier)",
+  image: {
+    url: muxThumbnailUrl("ShfzCBvSnNyNiuIU02KUFtoElj8SUUdzLVK2Jz4AZ3R4"),
+    width: 1200,
+    height: 630,
+    alt: "3D particles experiment",
+  },
   description:
     "A 3D particle experiment built with Threlte (Three.js + Svelte), Rapier and Astro.",
   keywords: [
@@ -17,6 +25,7 @@ const pageSEO = {
 ---
 
 <Layout seo={pageSEO}>
+  <LabCaption title={pageSEO.title} description={pageSEO.description} />
   <div class="bg-light-grey h-screen">
     <ThrelteParticles client:load />
   </div>

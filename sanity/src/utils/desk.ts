@@ -1,4 +1,4 @@
-import {DocumentIcon} from '@sanity/icons'
+import {DocumentIcon} from '@sanity/icons/Document'
 import type {ComponentType} from 'react'
 import type {StructureBuilder, ListItemBuilder} from 'sanity/structure'
 

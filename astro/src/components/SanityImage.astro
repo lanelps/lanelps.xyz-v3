@@ -2,7 +2,15 @@
 import { getImageProps } from "@utils/sanity";
 import type { Image } from "../types";
 
-const { class: className, imgClass, image: node, width, cover } = Astro.props;
+const {
+  class: className,
+  imgClass,
+  image: node,
+  width,
+  cover,
+  alt,
+  priority = false,
+} = Astro.props;
 let image: Image | undefined;
 
 try {
@@ -21,14 +29,14 @@ try {
           cover ? "h-full object-cover" : "",
           imgClass,
         ]}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
         src={image.src}
         srcset={image.srcset}
         sizes={image.sizes}
         width={image.width}
         height={image.height}
-        alt={node.alt || ""}
-        title={node.alt}
+        alt={node.alt || alt || ""}
       />
     </figure>
   )

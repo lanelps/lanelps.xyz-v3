@@ -1,0 +1,5 @@
+# Slash-less forms: with trailingSlash "always", Astro only emits /about/ and /contact/
+/about     /    301
+/contact   /    301
+# Old v2 URLs
+/work/*    /development/:splat/    301

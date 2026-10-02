@@ -10,24 +10,42 @@ import Contact from "@components/Contact.astro";
 import Seo from "@components/Seo.astro";
 
 import { settingsQuery } from "@utils/queries";
+import { sanityOgImage, siteSchema } from "@utils/seo";
+import { HOME_TAGLINE } from "@utils/site";
+
+import type { PageSEO } from "../types";
+
+interface Props {
+  logoActive?: boolean;
+  seo?: PageSEO;
+}
 
 const { logoActive, seo } = Astro.props;
 
 const settings = await sanityClient.fetch(settingsQuery);
+const site = Astro.site!;
+const siteName: string = settings.seo.title;
 
 const SEO = {
   title: seo?.title
-    ? `${seo.title} - ${settings.seo.title}`
-    : settings.seo.title,
+    ? `${seo.title} – ${siteName}`
+    : `${siteName} – ${HOME_TAGLINE}`,
+  siteName,
   description: seo?.description || settings?.seo?.description,
   keywords: seo?.keywords || settings?.seo?.keywords,
-  image: seo?.image?.url || settings?.seo?.image?.url,
-  favicon: settings?.seo?.favicon?.url,
+  image: seo?.image || sanityOgImage(settings?.seo?.image, siteName),
+  canonical: new URL(Astro.url.pathname, site).href,
+  type: seo?.type,
+  noindex: seo?.noindex,
+  jsonLd: [
+    ...siteSchema(site, settings?.seo?.description),
+    ...(seo?.jsonLd || []),
+  ],
 };
 ---
 
 <html
-  lang="en"
+  lang="en-AU"
   class="h-dvh w-screen overflow-hidden"
   transition:animate="none"
 >
@@ -39,6 +57,28 @@ const SEO = {
     <ClientRouter />
 
     <Seo {...SEO} />
+
+    {
+      settings?.scripts?.map((script: { _type: string; value: string }) =>
+        script._type === "scriptSrc" ? (
+          <script is:inline async src={script.value} />
+        ) : (
+          <script is:inline set:html={script.value} />
+        )
+      )
+    }
+
+    <noscript>
+      <style>
+        #intro-cover {
+          display: none;
+        }
+        #footer {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body
@@ -53,12 +93,19 @@ const SEO = {
     <Guides />
 
     <main
-      class="min-h-body pointer-events-none fixed top-0 left-0 col-span-full h-full w-full opacity-0 transition-opacity"
+      class="min-h-body fixed top-0 left-0 col-span-full h-full w-full"
     >
       <slot />
     </main>
 
-    <Contact />
+    <div
+      id="intro-cover"
+      aria-hidden="true"
+      class="fixed inset-0 z-40 bg-white transition-opacity"
+    >
+    </div>
+
+    <Contact about={settings?.about} />
     <Footer />
 
     <script>

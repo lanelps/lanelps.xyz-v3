@@ -7,6 +7,7 @@ import SanityImage from "@components/SanityImage.astro";
 import MuxVideo from "@components/MuxVideo.svelte";
 
 import { feturedProjectsQuery } from "@utils/queries";
+import { PERSON, HOME_TAGLINE } from "@utils/site";
 import type { Project } from "../types";
 
 const projects: Project[] = await sanityClient.fetch(feturedProjectsQuery);
@@ -32,13 +33,29 @@ const layoutClasses = {
 ---
 
 <Layout>
+  <h1 class="sr-only">{PERSON.name}, {HOME_TAGLINE}</h1>
+
+  <nav aria-label="Featured projects" class="sr-only">
+    <ol>
+      {
+        projects.map((project) => (
+          <li>
+            <a href={`/development/${project.slug.current}/`}>{project.title}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
   <FeaturedProjects projects={projects} client:load>
     {
-      projects.map((project) => (
+      projects.map((project, index) => (
         <li class="text-b2 grid-main relative h-full w-full max-h-dvh">
           {project.cover.type === "image" && (
             <SanityImage
               image={project.cover.image}
+              alt={project.title}
+              priority={index === 0}
               class:list={[
                 "h-full max-h-dvh w-full",
                 layoutClasses[project.cover.layout].wrapper,
@@ -50,6 +67,7 @@ const layoutClasses = {
             <MuxVideo
               client:load
               video={project.cover.video}
+              title={project.title}
               class:list={[
                 "h-full max-h-dvh w-full",
                 layoutClasses[project.cover.layout].wrapper,

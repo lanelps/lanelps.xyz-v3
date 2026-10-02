@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<header
+  class="grid-main top-logo text-caption pointer-events-none absolute left-0 z-10 w-full mix-blend-difference select-none"
+>
+  <div class="col-span-2 col-start-2 space-y-1">
+    <h1 class="text-blue-invert">{title}</h1>
+    <p class="text-grey-invert">{description}</p>
+  </div>
+</header>

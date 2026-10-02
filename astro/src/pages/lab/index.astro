@@ -14,7 +14,8 @@ import CrossStitch from "@assets/img/cross-stitch.png";
 
 const pageSEO = {
   title: "Lab",
-  description: "Lab experiments",
+  description:
+    "Creative coding experiments by Lane Le Prevost-Smith: WebGL and TSL shaders, Threlte and Rapier physics, canvas simulations and 3D renders.",
   keywords: [
     "Web Development",
     "Frontend Development",
@@ -103,6 +104,7 @@ const experiments: Experiment[] = [
 ---
 
 <Layout seo={pageSEO}>
+  <h1 class="sr-only">Lab experiments</h1>
   <div class="bg-dark-grey h-dvh overflow-x-hidden overflow-y-scroll pb-4">
     <ul class="sm-t:flex-row sm-t:flex-wrap flex w-full flex-col">
       {
@@ -122,6 +124,8 @@ const experiments: Experiment[] = [
                     <MuxVideo
                       client:load
                       video={{ asset: { playbackId: experiment.src } }}
+                      title={experiment.title}
+                      posterWidth={960}
                       class="select-none"
                     />
                   )}
@@ -152,7 +156,7 @@ const experiments: Experiment[] = [
 
                 {experiment?.link && (
                   <a
-                    href={`/lab/${experiment.link}`}
+                    href={`/lab/${experiment.link}/`}
                     class="link sm-t:opacity-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none group-hover:opacity-100"
                   >
                     View

@@ -1,11 +1,19 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import MirrorGallery from "@components/lab/MirrorGallery.svelte";
+import LabCaption from "@components/LabCaption.astro";
+import { muxThumbnailUrl } from "@utils/seo";
 
 import type { GalleryItem } from "../../types";
 
 const pageSEO = {
   title: "Mirror Scroll (WebGL)",
+  image: {
+    url: muxThumbnailUrl("iPnNEPk01ekj5f23fruubpDnhHtTgD2wzSmc00ltne6Vc"),
+    width: 1200,
+    height: 630,
+    alt: "WebGL mirror scroll effect",
+  },
   description: "A 3D mirror scroll effect built with WebGL and GLSL shaders.",
   keywords: [
     "Experiment",
@@ -37,6 +45,7 @@ const gallery: GalleryItem[] = [
 ---
 
 <Layout seo={pageSEO}>
+  <LabCaption title={pageSEO.title} description={pageSEO.description} />
   <div class="bg-light-grey h-screen">
     <MirrorGallery gallery={gallery} client:load />
   </div>

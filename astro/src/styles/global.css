@@ -97,9 +97,12 @@
   @apply text-b2 bg-light-grey-invert text-blue-invert! hover:bg-blue-invert w-max hover:text-black! focus:opacity-50 active:opacity-50;
 }
 
-body.loaded #footer,
-body.loaded main {
+body.loaded #footer {
   @apply pointer-events-auto opacity-100;
+}
+
+body.loaded #intro-cover {
+  @apply pointer-events-none opacity-0;
 }
 
 #contact:target ~ #footer #footer-contact {

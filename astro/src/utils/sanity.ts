@@ -2,6 +2,7 @@ import { sanityClient } from "sanity:client";
 import { createImageUrlBuilder } from "@sanity/image-url";
 
 import type {
+  RawImage,
   UrlFor,
   GetImageProps,
   ProcessImage,
@@ -19,7 +20,7 @@ const DEFAULT_FULL_WIDTH_STEPS = [
 const imageBuilder = createImageUrlBuilder(sanityClient);
 
 const urlFor: UrlFor = (imgRef, options) => {
-  const { quality = 100 } = options || {};
+  const { quality = 80 } = options || {};
   return imageBuilder.image(imgRef).fit("max").format("webp").quality(quality);
 };
 
@@ -49,6 +50,16 @@ export const getImageDimensions: GetImageDimensions = (image) => {
   }
 
   return { width, height, aspectRatio };
+};
+
+export const getOgImageProps = (image: RawImage, width = 1200) => {
+  const { aspectRatio } = getImageDimensions(image);
+
+  return {
+    url: imageBuilder.image(image).width(width).format("jpg").quality(80).url(),
+    width,
+    height: Math.round(width / aspectRatio),
+  };
 };
 
 const getRetinaSizes: GetRetinaSizes = (

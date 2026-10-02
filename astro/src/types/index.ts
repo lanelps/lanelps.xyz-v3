@@ -1,4 +1,6 @@
 import type { ImageUrlBuilder } from "@sanity/image-url";
+import type { PortableTextBlock } from "@portabletext/types";
+import type { Thing } from "schema-dts";
 
 export interface RawImage {
   alt?: string;
@@ -69,11 +71,29 @@ export interface SEO {
   favicon?: RawImage;
 }
 
+export interface OgImage {
+  url: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+}
+
+export interface PageSEO {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  image?: OgImage;
+  type?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Thing[];
+}
+
 export interface Project {
   _id: string;
   slug: { current: string };
   title: string;
-  description: string;
+  description: PortableTextBlock[];
+  plainDescription?: string;
   date?: string;
   categories?: string[];
   collaborators?: string[];

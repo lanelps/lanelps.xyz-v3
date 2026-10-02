@@ -1,25 +1,67 @@
 ---
-const { title, description, keywords, image, favicon } = Astro.props;
+import type { OgImage } from "../types";
+import type { Thing } from "schema-dts";
+
+interface Props {
+  title: string;
+  siteName: string;
+  description?: string;
+  keywords?: string[];
+  image?: OgImage;
+  canonical: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Thing[];
+}
+
+const {
+  title,
+  siteName,
+  description,
+  keywords,
+  image,
+  canonical,
+  type = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+// Escape "<" so content from Sanity can't close the script tag early
+const structuredData = jsonLd?.length
+  ? JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }).replace(
+      /</g,
+      "\\u003c"
+    )
+  : undefined;
 ---
 
-{title && (
-    <title>{title}</title>
-    <meta property="og:title" content={title} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-)}
+<title>{title}</title>
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
-{description && (
-    <meta name="description" content={description} />
-    <meta property="og:description" content={description} />
-    <meta name="twitter:description" content={description} />
-)}
+{description && <meta name="description" content={description} />}
+{keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
 
-{keywords && <meta name="keywords" content={keywords} />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:title" content={title} />
+{!noindex && <meta property="og:url" content={canonical} />}
+{description && <meta property="og:description" content={description} />}
 
 {image && (
-    <meta property="og:image" content={image} />
-    <meta name="twitter:image" content={image} />
+  <>
+    <meta property="og:image" content={image.url} />
+    {image.width && <meta property="og:image:width" content={String(image.width)} />}
+    {image.height && <meta property="og:image:height" content={String(image.height)} />}
+    {image.alt && <meta property="og:image:alt" content={image.alt} />}
+  </>
 )}
 
-{favicon && <link rel="icon" type="image/png" href={favicon} />}
+<meta name="twitter:card" content="summary_large_image" />
+{image?.alt && <meta name="twitter:image:alt" content={image.alt} />}
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+{structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}

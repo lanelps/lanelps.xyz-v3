@@ -23,7 +23,8 @@ if (!SANITY_PROJECT_ID || !SANITY_DATASET) {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://lanelps.xyz",
+  site: "https://www.lanelps.xyz",
+  trailingSlash: "always",
 
   vite: {
     plugins: [tailwindcss()],
@@ -42,7 +43,6 @@ export default defineConfig({
 
   redirects: {
     "/about": "/",
-    // "/work/[...slug]": "/development/[...slug]",
     "/contact": "/",
   },
   adapter: cloudflare({

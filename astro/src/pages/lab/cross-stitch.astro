@@ -1,12 +1,17 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import ThrelteCrossStitch from "@components/lab/ThrelteCrossStitch.svelte";
+import LabCaption from "@components/LabCaption.astro";
+import { localOgImage } from "@utils/seo";
 
 import horseImage from "@assets/img/horse.png";
+import CrossStitch from "@assets/img/cross-stitch.png";
 
 const pageSEO = {
-  title: "Cross Stitch",
-  description: "Cross Stitch custom shader effect built with TSL",
+  title: "Cross Stitch (TSL)",
+  description:
+    "A custom cross-stitch shader effect built with Three.js Shading Language (TSL).",
+  image: await localOgImage(CrossStitch, Astro.site!, "Cross-stitch shader effect"),
   keywords: [
     "Experiment",
     "Web Development",
@@ -18,6 +23,7 @@ const pageSEO = {
 ---
 
 <Layout seo={pageSEO}>
+  <LabCaption title={pageSEO.title} description={pageSEO.description} />
   <div class="h-screen">
     <ThrelteCrossStitch
       src={horseImage.src}

@@ -17,6 +17,7 @@
 
 <a
   href="/"
+  aria-label="Lane Le Prevost-Smith, home"
   class={[
     "group fixed top-0 left-0 z-50 w-screen mix-blend-difference transition-transform select-none",
     !page.hasLoaded && "pointer-events-none",
@@ -25,6 +26,7 @@
 >
   <!-- Desktop -->
   <svg
+    aria-hidden="true"
     viewBox="0 0 1600 93"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -268,6 +270,7 @@
 
   <!-- Mobile -->
   <svg
+    aria-hidden="true"
     viewBox="0 0 375 80"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

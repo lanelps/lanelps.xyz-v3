@@ -1,11 +1,20 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import SandCanvas from "@components/lab/SandCanvas.svelte";
+import LabCaption from "@components/LabCaption.astro";
+import { localOgImage } from "@utils/seo";
+
+import FallingSand from "@assets/img/falling-sand.png";
 
 const pageSEO = {
-  title: "Prodcedural Wibbly Wobs",
+  title: "Falling Sand",
   description:
-    "Prodcedural Wibbly Wobs lab experiment, using html5 canvas and javascript",
+    "A falling sand simulation drawn with the HTML5 canvas and JavaScript.",
+  image: await localOgImage(
+    FallingSand,
+    Astro.site!,
+    "Falling sand simulation"
+  ),
   keywords: [
     "Experiment",
     "Web Development",
@@ -17,6 +26,7 @@ const pageSEO = {
 ---
 
 <Layout seo={pageSEO}>
+  <LabCaption title={pageSEO.title} description={pageSEO.description} />
   <div class="h-screen">
     <SandCanvas client:load />
   </div>

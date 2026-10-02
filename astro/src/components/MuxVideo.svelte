@@ -1,7 +1,6 @@
 <script lang="ts">
   import { twMerge, type ClassNameValue } from "tailwind-merge";
   import Hls from "hls.js";
-  import { createBlurUp } from "@mux/blurup";
 
   import type { MuxVideo } from "../types";
 
@@ -13,6 +12,8 @@
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
+    title?: string;
+    posterWidth?: number;
     video: MuxVideo;
   }
 
@@ -25,14 +26,14 @@
     autoplay = true,
     loop = true,
     muted = true,
+    title,
+    posterWidth = 1920,
     video,
   }: Props = $props();
 
   // --- STATE ---
 
   let videoElement: HTMLVideoElement;
-  let placeholder: Awaited<ReturnType<typeof createBlurUp>> | undefined =
-    $state();
 
   // --- DERIVED STATE ---
 
@@ -40,17 +41,14 @@
   const videoSrc = $derived(
     playbackId ? `https://stream.mux.com/${playbackId}.m3u8` : ""
   );
+  // First frame, so the server-rendered poster matches where autoplay starts
+  const poster = $derived(
+    playbackId
+      ? `https://image.mux.com/${playbackId}/thumbnail.webp?width=${posterWidth}&time=0`
+      : undefined
+  );
 
   // --- EFFECTS ---
-
-  // Effect to fetch the placeholder image when the playbackId changes.
-  $effect(() => {
-    if (playbackId) {
-      createBlurUp(playbackId).then((p) => {
-        placeholder = p;
-      });
-    }
-  });
 
   // Effect to setup the HLS video player.
   // This runs when videoElement is mounted and re-runs if videoSrc changes.
@@ -99,6 +97,7 @@
     {autoplay}
     {loop}
     playsinline={autoplay}
-    poster={placeholder?.imageDataURL}
+    {poster}
+    aria-label={title}
   ></video>
 </figure>

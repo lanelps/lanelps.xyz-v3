@@ -7,6 +7,10 @@ export default defineType({
   icon: () => `⚙️`,
   groups: [
     {
+      name: 'about',
+      title: 'About',
+    },
+    {
       name: 'seo',
       title: 'SEO',
     },
@@ -16,6 +20,15 @@ export default defineType({
     },
   ],
   fields: [
+    // About
+    defineField({
+      name: 'about',
+      title: 'About',
+      type: 'portableText',
+      group: 'about',
+      description:
+        'Shown in the contact panel on every page. 100–200 words on who you are, what you do, where you are based and who you have worked with. This is the main text search engines read about you.',
+    }),
     // SEO
     defineField({
       name: 'seo',

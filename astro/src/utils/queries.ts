@@ -23,6 +23,10 @@ export const projectsQuery = `*[_type == "project"] | order(date desc) {
     collaborators,
     software,
     date,
+    "plainDescription": pt::text(description),
+    cover {
+        ${media}
+    },
     gallery[] {
         _key,
         ${media}
@@ -36,7 +40,9 @@ export const settingsQuery = `*[_type == "settings"][0] {
     seo {
         ${seoSettings}
     },
+    about,
     scripts[] {
+        _type,
         title,
         value,
     }

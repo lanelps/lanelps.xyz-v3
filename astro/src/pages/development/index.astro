@@ -3,14 +3,22 @@ import { sanityClient } from "sanity:client";
 
 import Layout from "@layouts/Layout.astro";
 import { projectsQuery } from "@utils/queries";
+import { projectListSchema } from "@utils/seo";
 
 import type { Project } from "../../types";
 
 const projects: Project[] = await sanityClient.fetch(projectsQuery);
 
+const description =
+  "Selected websites by Lane Le Prevost-Smith, a freelance front-end developer in Melbourne. Built with SvelteKit, Astro, Sanity and Shopify for studios, artists and brands.";
+
 const pageSEO = {
   title: "Development",
-  description: "List of development projects",
+  description,
+  jsonLd: projectListSchema(projects, Astro.site!, {
+    name: "Development projects",
+    description,
+  }),
   keywords: [
     "Development Projects",
     "Web Development",
@@ -22,11 +30,12 @@ const pageSEO = {
 ---
 
 <Layout seo={pageSEO}>
+  <h1 class="sr-only">Development projects</h1>
   <ul class="pt-logo h-dvh overflow-y-scroll">
     {
       projects.map((project, index) => {
         const projectIndex = index + 1 > 9 ? index + 1 : `0${index + 1}`;
-        const url = "/development/" + project.slug.current;
+        const url = `/development/${project.slug.current}/`;
 
         return (
           <li class="text-h1 group">
