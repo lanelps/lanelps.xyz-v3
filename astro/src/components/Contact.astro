@@ -15,7 +15,7 @@ const links = [
   class="group peer pointer-events-none fixed left-0 z-40 h-full w-screen translate-x-[100vw] mix-blend-difference transition-transform target:translate-x-0 sm-t:left-[46.4vw] sm-t:w-[53.6vw] sm-t:translate-x-[53.6vw]"
 >
   <div
-    class="relative flex h-full w-full flex-col justify-center gap-8 group-target:pointer-events-auto"
+    class="pt-logo relative flex h-full w-full flex-col justify-center-safe gap-8 overflow-y-auto pb-[var(--logo-mobile)] group-target:pointer-events-auto sm-t:pb-[var(--logo-desktop)]"
   >
     {about && <RichText value={about} />}
 
