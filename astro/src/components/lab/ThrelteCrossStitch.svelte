@@ -301,7 +301,14 @@
 
         const videoSrc = `https://stream.mux.com/${src}.m3u8`;
 
-        if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        // Try hls.js first: newer Chrome claims native HLS support, then fails.
+        // iPhones have no MediaSource, so they keep using their native player.
+        const useHlsJs = "MediaSource" in window && Hls.isSupported();
+
+        if (
+          !useHlsJs &&
+          video.canPlayType("application/vnd.apple.mpegurl")
+        ) {
           video.src = videoSrc;
           await new Promise<void>((resolve, reject) => {
             video.addEventListener(
@@ -315,7 +322,7 @@
               { once: true }
             );
           });
-        } else if (Hls.isSupported()) {
+        } else if (useHlsJs) {
           hlsInstance = new Hls();
           hlsInstance.loadSource(videoSrc);
           hlsInstance.attachMedia(video);

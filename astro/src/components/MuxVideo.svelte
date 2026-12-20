@@ -58,19 +58,23 @@
 
     let hls: Hls | undefined;
 
-    // Check for native HLS support (like in Safari)
-    if (videoElement.canPlayType("application/vnd.apple.mpegurl")) {
-      videoElement.src = videoSrc;
+    const startPlayback = () => {
+      if (!autoplay) return;
+      videoElement.muted = true;
+      videoElement.play().catch(() => {});
+    };
 
-      if (autoplay) {
-        videoElement.muted = true;
-        videoElement.play().catch(() => {});
-      }
-    } else if (Hls.isSupported()) {
-      // Use hls.js for other browsers
+    // Try hls.js before the browser's own player. Newer Chrome answers "maybe" to
+    // canPlayType for HLS, then fails on these streams and leaves the poster showing.
+    // iPhones have no MediaSource, so they keep using their native player.
+    if ("MediaSource" in window && Hls.isSupported()) {
       hls = new Hls();
       hls.loadSource(videoSrc);
       hls.attachMedia(videoElement);
+      hls.on(Hls.Events.MANIFEST_PARSED, startPlayback);
+    } else if (videoElement.canPlayType("application/vnd.apple.mpegurl")) {
+      videoElement.src = videoSrc;
+      startPlayback();
     } else {
       console.error("This browser does not support HLS.");
     }
